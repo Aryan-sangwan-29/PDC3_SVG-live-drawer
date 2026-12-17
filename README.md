@@ -1,9 +1,11 @@
-# PDC_DEMO_PROJECT
 # PDC – Image Processing and Drawing Project
 
 This project is based on image processing and contour detection using OpenCV. It includes a web application and a Python-based application that allow users to process images and convert them into drawings.
 
 The web application uses HTML, CSS, JavaScript and OpenCV.js, while the Python application handles image processing, SVG generation and Turtle Graphics.
+
+**Live Demo:** [https://pdc3svg-live-drawer.vercel.app](https://pdc3svg-live-drawer.vercel.app)  
+**Repository:** [Aryan-sangwan-29/PDC3_SVG-live-drawer](https://github.com/Aryan-sangwan-29/PDC3_SVG-live-drawer)
 
 ## Features
 
@@ -39,21 +41,20 @@ The web application uses HTML, CSS, JavaScript and OpenCV.js, while the Python a
 ## Project Structure
 
 ```text
-PDC_DEMO_PROJECT/
+PDC3_SVG-live-drawer/
 │
 ├── index.html
 ├── style.css
 ├── script.js
-│
-├── main.py
-├── image_to_svg.py
-├── svg_to_turtle.py
-│
-├── requirements.txt
 ├── README.md
 │
-├── input_images/
-├── output_svg/
+├── python_cli/
+│   ├── main.py
+│   ├── image_to_svg.py
+│   ├── svg_to_turtle.py
+│   ├── requirements.txt
+│   ├── input_images/
+│   └── output_svg/
 │
 └── .vscode/
 ```
@@ -63,12 +64,5 @@ PDC_DEMO_PROJECT/
 - Python 3
 - A modern web browser
 - Internet connection for browser resources loaded through external CDNs
-- Required Python libraries listed in `requirements.txt`
+- Required Python libraries listed in `python_cli/requirements.txt`
 
-## Author
-
-**Aryan Sangwan**
-
-GitHub: [Aryan-sangwan-29](https://github.com/Aryan-sangwan-29)
-
-Repository: [PDC_DEMO_PROJECT](https://github.com/Aryan-sangwan-29/PDC_DEMO_PROJECT)
