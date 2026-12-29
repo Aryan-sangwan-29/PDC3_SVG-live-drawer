@@ -6,7 +6,7 @@ Creating clean, reproducible SVG drawings from raster images and animating or in
 
 ## Live Demo
 
-https://pdc3svg-live-drawer.vercel.app
+https://pdc3svg-live-drawer-5buf.vercel.app/
 
 ## Solution
 
