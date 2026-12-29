@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d0b">
+
+    <title>ARYAN SANGWAN | Live Drawing Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="navbar">
+        <a class="brand" href="#">
+            <div class="brand-icon">A</div>
+
+            <div class="brand-copy">
+                <h1>ARYAN <span>SANGWAN</span></h1>
+                <p>CREATIVE DRAWING STUDIO</p>
+            </div>
+        </a>
+
+        <div class="nav-right">
+            <span class="status-dot"></span>
+            <span class="nav-status">BROWSER PROCESSING</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                IMAGE TO LIVE DRAWING
+            </div>
+
+            <h2>Every line has<br>a <span>story to draw.</span></h2>
+
+            <p>
+                Transform your image into an exact contour drawing
+                and capture the entire creative process as a video.
+            </p>
+
+        </section>
+
+        <section class="workspace">
+
+            <!-- SOURCE IMAGE PANEL -->
+
+            <div class="panel upload-panel">
+
+                <div class="panel-heading">
+
+                    <div class="heading-left">
+                        <span class="panel-number">01</span>
+
+                        <div>
+                            <h3>Source Image</h3>
+                            <p class="panel-subtitle">Choose your artwork</p>
+                        </div>
+                    </div>
+
+                    <span class="panel-tag">INPUT</span>
+
+                </div>
+
+                <div class="upload-box" id="uploadBox">
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/*"
+                        hidden
+                    >
+
+                    <div id="uploadPrompt">
+
+                        <div class="upload-icon">↑</div>
+
+                        <h4>Drop your image here</h4>
+
+                        <p>or <span>browse files</span></p>
+
+                        <div class="file-types">
+                            PNG <i></i> JPG <i></i> JPEG <i></i> WEBP
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="image-preview-box"
+                        id="imagePreviewBox"
+                        style="display: none;"
+                    >
+
+                        <img
+                            id="imagePreview"
+                            alt="Uploaded image preview"
+                        >
+
+                        <button
+                            id="removeImage"
+                            class="remove-btn"
+                            type="button"
+                        >
+                            Remove image
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="image-info">
+                    <span>IMAGE STATUS</span>
+                    <span id="imageStatus">No image selected</span>
+                </div>
+
+                <button
+                    class="primary-btn"
+                    id="startDrawing"
+                    disabled
+                >
+                    <span>Start Live Drawing</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+                <p class="hint" id="message">
+                    Upload an image to begin your drawing.
+                </p>
+
+                <div class="feature-note">
+                    <span class="feature-icon">✦</span>
+                    <span>Automatic video recording starts with drawing.</span>
+                </div>
+
+            </div>
+
+            <!-- DRAWING CANVAS PANEL -->
+
+            <div class="panel drawing-panel">
+
+                <div class="panel-heading">
+
+                    <div class="heading-left">
+                        <span class="panel-number">02</span>
+
+                        <div>
+                            <h3>Live Canvas</h3>
+                            <p class="panel-subtitle">
+                                Watch every contour come alive
+                            </p>
+                        </div>
+                    </div>
+
+                    <span
+                        class="panel-tag live-tag"
+                        id="drawingStatus"
+                    >
+                        WAITING
+                    </span>
+
+                </div>
+
+                <div class="drawing-area" id="drawingArea">
+
+                    <canvas
+                        id="drawingCanvas"
+                        width="1000"
+                        height="800"
+                    ></canvas>
+
+                    <div
+                        class="canvas-placeholder"
+                        id="canvasPlaceholder"
+                    >
+
+                        <div class="placeholder-icon">✳</div>
+
+                        <h4>Your canvas is ready</h4>
+
+                        <p>Your live drawing will appear here.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="canvas-footer">
+
+                    <span>
+                        CANVAS
+                        <b id="canvasDimensions">1000 × 800</b>
+                    </span>
+
+                    <button id="downloadDrawing" disabled>
+                        ↓ Download PNG
+                    </button>
+
+                </div>
+
+                <!-- VIDEO RECORDING STATUS -->
+
+                <div class="recording-panel">
+
+                    <div class="recording-info">
+
+                        <div
+                            class="recording-icon"
+                            id="recordingIcon"
+                        >
+                            <span></span>
+                        </div>
+
+                        <div>
+                            <h4>Video Recording</h4>
+
+                            <p id="recordingStatus">
+                                Recording will start automatically
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="recording-format">
+                        MP4
+                    </div>
+
+                </div>
+
+                <button
+                    class="download-video-btn"
+                    id="downloadMP4"
+                    disabled
+                >
+                    <span>↓</span>
+                    Download MP4 Video
+                </button>
+
+                <p class="video-note" id="videoMessage">
+                    Your drawing process will be saved as a video.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+
+            <div class="footer-brand">
+                <span class="footer-mark">P</span>
+                <span>ARYAN SANGWAN</span>
+            </div>
+
+            <span class="footer-caption">
+                IMAGE PROCESSING · CONTOUR TRACING · VIDEO CAPTURE
+            </span>
+
+            <span class="footer-year">2026</span>
+
+        </footer>
+
+    </main>
+
+    <!-- OpenCV initialization -->
+
+    <script>
+        var Module = {
+            onRuntimeInitialized() {
+                window.opencvReady = true;
+                window.dispatchEvent(new Event("opencv-ready"));
+                console.log("OpenCV is ready!");
+            }
+        };
+    </script>
+
+    <!-- OpenCV image processing -->
+
+    <script async src="https://docs.opencv.org/4.x/opencv.js"></script>
+
+    <!-- FFmpeg video conversion -->
+
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+
+    <!-- PDC project JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
